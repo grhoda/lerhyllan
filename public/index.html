@@ -1803,9 +1803,21 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
       var x = num(pctIn.value);
       pctOk = x !== null && x < 40;
       if (pctOk) { pct = x; try { localStorage.setItem("lh-shrink", String(x)); } catch (e) {} }
-      update();
+      update(); markChips();
     });
-    panel.append(h("label", { class: "fld" }, h("span", null, "Krympning (%)"), pctIn));
+    var CLAYS = [["Lergods", 7], ["Stengods", 12], ["Porslin", 14]], chipEls = [];
+    var markChips = function () { chipEls.forEach(function (c, i) { c.setAttribute("aria-pressed", String(pctOk && CLAYS[i][1] === pct)); }); };
+    var chipRow = h("div", { class: "chips" });
+    CLAYS.forEach(function (c) {
+      var b = h("button", { type: "button", class: "chip", "aria-pressed": "false", onclick: function () {
+        pct = c[1]; pctOk = true; pctIn.value = String(pct);
+        try { localStorage.setItem("lh-shrink", String(pct)); } catch (e) {}
+        update(); markChips();
+      } }, c[0], h("span", { class: "n" }, c[1] + " %"));
+      chipEls.push(b); chipRow.append(b);
+    });
+    panel.append(h("label", { class: "fld" }, h("span", null, "Krympning (%)"), pctIn), chipRow, h("p", { class: "fine" }, "Snabbval med ungefärliga värden. Skriv egen procent i rutan om du vet vad din lera krymper."));
+    markChips();
     var list = h("div", { class: "crows" });
     panel.append(list);
     panel.append(h("button", { type: "button", class: "btn soft", style: "align-self:flex-start", onclick: function () { rows.push({ name: "", v: "" }); drawRows(); var ins = list.querySelectorAll("input"); if (ins.length) ins[ins.length - 1].focus(); } }, "+ Lägg till mått"));
