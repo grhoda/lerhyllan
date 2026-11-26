@@ -479,6 +479,14 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
 :root[data-palette="ny"] .avatar svg [fill="#fff"], :root[data-palette="ny"] .start-art svg [fill="#fff"] { fill: var(--accent-ink); }
 :root[data-palette="ny"] .avatar svg [stroke="#dfe4ff"], :root[data-palette="ny"] .start-art svg [stroke="#dfe4ff"] { stroke: var(--accent-soft); }
 
+/* Flikarna scrollar i sidled istället för att pressas ihop */
+.tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; gap: 4px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab, .tab .ico { flex: 0 0 auto; }
+.tab { padding: 12px 14px; gap: 8px; font-size: 16px; margin-bottom: 0; }
+.tab .ico { display: inline-block; width: 20px; height: 20px; }
+@media (max-width: 440px) { .tab { padding: 12px 14px; gap: 8px; font-size: 16px; } }
+@media (max-width: 360px) { .tab .ico { display: inline-block; } }
 /* Kalkylator */
 .calc { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
 .calc .lead { font-size: 17px; line-height: 1.5; opacity: .85; margin: 0; }
@@ -2042,6 +2050,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
     if (t === "combos") { t = "glazes"; if (sub === "glazes") sub = "mine"; }
     tab = t;
     ["projects", "glazes", "learn", "calc"].forEach(function (k) { $("#tab-" + k).setAttribute("aria-selected", String(k === t)); });
+    try { $("#tab-" + t).scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
     drawSeg();
     if (t === "glazes") { if (sub !== "glazes") mountCombos(); else mountGlazes(); } else if (t === "learn") mountLearn(); else if (t === "calc") mountCalc(); else mountProjects();
   }
