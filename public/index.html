@@ -478,6 +478,23 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
 :root[data-palette="ny"] .avatar svg [fill="#2b4de0"], :root[data-palette="ny"] .start-art svg [fill="#2b4de0"] { fill: var(--accent); }
 :root[data-palette="ny"] .avatar svg [fill="#fff"], :root[data-palette="ny"] .start-art svg [fill="#fff"] { fill: var(--accent-ink); }
 :root[data-palette="ny"] .avatar svg [stroke="#dfe4ff"], :root[data-palette="ny"] .start-art svg [stroke="#dfe4ff"] { stroke: var(--accent-soft); }
+
+/* Kalkylator */
+.calc { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+.calc .lead { font-size: 17px; line-height: 1.5; opacity: .85; margin: 0; }
+.calc .seg { margin-bottom: 0; }
+.calc .panel { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.calc .crow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: end; }
+.calc .crow .name { grid-column: 1 / -1; }
+.calc .res { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; padding-bottom: 6px; }
+.calc .res > span { font-size: 15px; font-weight: 600; color: var(--muted); }
+.calc .res b { font-family: var(--font-display); font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--accent); }
+.calc .res small { font-size: 14px; color: var(--muted); }
+.calc .res.off b { color: var(--muted); font-weight: 600; }
+.calc .rm { grid-column: 1 / -1; justify-self: start; background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; padding: 0; text-decoration: underline; }
+.calc .crow + .crow { border-top: 1px solid var(--line); padding-top: 14px; }
+.calc .tip { background: var(--accent-soft); color: var(--accent); border-radius: 14px; padding: 10px 14px; font-weight: 600; font-size: 15px; line-height: 1.45; margin: 0; }
+.calc .fine { font-size: 14px; opacity: .7; margin: 0; line-height: 1.45; }
 </style>
 
 <div class="wrap">
@@ -489,6 +506,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
     <button class="tab" role="tab" id="tab-projects" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M9.4 3.2c0 2.3-2.4 3.4-2.4 6.6 0 2.8 1.9 3.9 2 5.9h6c.1-2 2-3.1 2-5.9 0-3.2-2.4-4.3-2.4-6.6" fill="currentColor" fill-opacity=".14"/><path d="M7.6 11.2c3.1 1.4 5.7 1.4 8.8 0" /><rect x="6.5" y="18" width="11" height="3" rx="1.5" fill="currentColor" fill-opacity=".14"/></svg><span>Projekt</span></button>
     <button class="tab" role="tab" id="tab-glazes" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="3.2" rx="1.3"/><path d="M6.2 8.2c0-.7.5-1.2 1.2-1.2h9.2c.7 0 1.2.5 1.2 1.2v10.2a3.2 3.2 0 0 1-3.2 3.2H9.4a3.2 3.2 0 0 1-3.2-3.2z" fill="currentColor" fill-opacity=".14"/><path d="M6.2 11.2h11.6v1.4c-1.2 0-1.4 1.3-1.4 2.4a1.1 1.1 0 0 1-2.2 0c0-.9-.2-2.4-1.3-2.4s-1.3 1.2-1.3 3.2a1.1 1.1 0 0 1-2.2 0c0-1.4-.3-3.2-1.4-3.2l-1.8.1z" fill="currentColor" fill-opacity=".55" stroke="none"/></svg><span>Glasyrer</span></button>
     <button class="tab" role="tab" id="tab-learn" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5"/><path d="M10.2 3v6.2L5.4 18a2.2 2.2 0 0 0 1.9 3.3h9.4a2.2 2.2 0 0 0 1.9-3.3l-4.8-8.8V3" fill="currentColor" fill-opacity=".1"/><path d="M7.6 15.2c1.6-.9 3-.9 4.4 0s2.8.9 4.4 0" fill="none"/><circle cx="11" cy="18.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="17" r=".7" fill="currentColor" stroke="none"/></svg><span>Lär dig</span></button>
+    <button class="tab" role="tab" id="tab-calc" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="currentColor" fill-opacity=".14"/><rect x="8" y="6" width="8" height="3.4" rx=".8"/><circle cx="9" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="16.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg><span>Kalkylator</span></button>
   </nav>
   <div id="seg" class="seg" role="group" aria-label="Visa" hidden></div>
   <div id="seg2" class="seg" role="group" aria-label="Vilka kombinationer" hidden></div>
@@ -1748,6 +1766,76 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
       ]]
     ]]
   ];
+  function mountCalc() {
+    var view = $("#view"); view.textContent = "";
+    current = { update: function () {} };
+    var pct = 10, pctOk = true, mode = "make", rows = [{ name: "", v: "" }];
+    try { var sp = parseFloat(localStorage.getItem("lh-shrink")); if (sp >= 0 && sp < 40) pct = sp; } catch (e) {}
+    var num = function (t) { var x = parseFloat(String(t).trim().replace(",", ".")); return isFinite(x) && x >= 0 ? x : null; };
+    var fmt = function (x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); };
+
+    var wrap = h("div", { class: "calc" });
+    view.append(h("div", { class: "section-head" }, h("h2", null, "Kalkylator")), wrap);
+    wrap.append(h("p", { class: "lead" }, "Lera krymper när den torkar och bränns. Räkna ut hur stort något ska vara innan bränning, eller hur stort det blir efter."));
+
+    var seg = h("div", { class: "seg", role: "group", "aria-label": "Vad vill du räkna ut?" }), modeBtns = {};
+    [["make", "Jag vet slutmåttet"], ["fire", "Jag har gjort nåt"]].forEach(function (m) {
+      var b = h("button", { type: "button", "aria-pressed": String(m[0] === mode), onclick: function () {
+        mode = m[0];
+        Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute("aria-pressed", String(k === mode)); });
+        drawRows();
+      } }, m[1]);
+      modeBtns[m[0]] = b; seg.append(b);
+    });
+    wrap.append(seg);
+
+    var panel = h("div", { class: "panel" });
+    var pctIn = h("input", { type: "text", inputmode: "decimal", autocomplete: "off", value: String(pct).replace(".", ",") });
+    pctIn.addEventListener("input", function () {
+      var x = num(pctIn.value);
+      pctOk = x !== null && x < 40;
+      if (pctOk) { pct = x; try { localStorage.setItem("lh-shrink", String(x)); } catch (e) {} }
+      update();
+    });
+    panel.append(h("label", { class: "fld" }, h("span", null, "Krympning (%)"), pctIn));
+    var list = h("div", { class: "crows" });
+    panel.append(list);
+    panel.append(h("button", { type: "button", class: "btn soft", style: "align-self:flex-start", onclick: function () { rows.push({ name: "", v: "" }); drawRows(); var ins = list.querySelectorAll("input"); if (ins.length) ins[ins.length - 1].focus(); } }, "+ Lägg till mått"));
+    wrap.append(panel);
+    wrap.append(h("p", { class: "tip" }, "Värmeljus är ca 4 cm i diameter och 1,6 cm högt. Lägg till lite luft runt om, så att det går att ta i och ur."));
+    wrap.append(h("p", { class: "fine" }, "Procenten står oftast på lerpåsen. Före bränning = färdigt mått ÷ (1 − krympning), inte färdigt × 1,10."));
+
+    function update() {
+      rows.forEach(function (r) {
+        var v = num(r.v), ok = pctOk && v !== null && String(r.v).trim() !== "";
+        r.res.classList.toggle("off", !ok);
+        r.val.textContent = ""; r.mm.textContent = "";
+        if (!ok) { r.val.textContent = "–"; return; }
+        var out = mode === "make" ? v / (1 - pct / 100) : v * (1 - pct / 100);
+        r.val.textContent = fmt(out) + " cm";
+        r.mm.textContent = fmt(out * 10) + " mm";
+      });
+    }
+    function drawRows() {
+      list.textContent = "";
+      rows.forEach(function (r, i) {
+        var nameIn = h("input", { type: "text", placeholder: "t.ex. tallrikens diameter", autocomplete: "off", value: r.name });
+        nameIn.addEventListener("input", function () { r.name = nameIn.value; });
+        var vIn = h("input", { type: "text", inputmode: "decimal", placeholder: "0", autocomplete: "off", value: r.v });
+        vIn.addEventListener("input", function () { r.v = vIn.value; update(); });
+        r.val = h("b", null, "–"); r.mm = h("small", null);
+        r.res = h("div", { class: "res off", "aria-live": "polite" }, h("span", null, mode === "make" ? "Gör den så här stor" : "Blir efter bränning"), r.val, r.mm);
+        var row = h("div", { class: "crow" },
+          h("label", { class: "fld name" }, h("span", null, "Vad? (valfritt)"), nameIn),
+          h("label", { class: "fld" }, h("span", null, mode === "make" ? "Färdigt mått (cm)" : "Mått på rå lera (cm)"), vIn),
+          r.res);
+        if (rows.length > 1) row.append(h("button", { type: "button", class: "rm", onclick: function () { rows.splice(i, 1); drawRows(); } }, "Ta bort"));
+        list.append(row);
+      });
+      update();
+    }
+    drawRows();
+  }
   function mountLearn() {
     var view = $("#view"); view.textContent = "";
     var wrap = h("div", { class: "learn" });
@@ -1953,11 +2041,11 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
   function setTab(t) {
     if (t === "combos") { t = "glazes"; if (sub === "glazes") sub = "mine"; }
     tab = t;
-    ["projects", "glazes", "learn"].forEach(function (k) { $("#tab-" + k).setAttribute("aria-selected", String(k === t)); });
+    ["projects", "glazes", "learn", "calc"].forEach(function (k) { $("#tab-" + k).setAttribute("aria-selected", String(k === t)); });
     drawSeg();
-    if (t === "glazes") { if (sub !== "glazes") mountCombos(); else mountGlazes(); } else if (t === "learn") mountLearn(); else mountProjects();
+    if (t === "glazes") { if (sub !== "glazes") mountCombos(); else mountGlazes(); } else if (t === "learn") mountLearn(); else if (t === "calc") mountCalc(); else mountProjects();
   }
-  ["projects", "glazes", "learn"].forEach(function (k) { $("#tab-" + k).addEventListener("click", function () { setTab(k); }); });
+  ["projects", "glazes", "learn", "calc"].forEach(function (k) { $("#tab-" + k).addEventListener("click", function () { setTab(k); }); });
 
   function refresh() {
     if (!authUser) return;
