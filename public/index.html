@@ -531,7 +531,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
   var KINDS = [["glasyr", "Glasyr"], ["dekor", "Dekor"]];
   var TYPES = [["dopp", "Doppglasyr"], ["pensel", "Penselglasyr"], ["engobe", "Engobe"], ["ovrigt", "Övrigt"]];
   var PLACES = [["hela", "Hela"], ["insida", "Insida"], ["utsida", "Utsida"], ["kant", "Kant"], ["botten", "Botten"], ["annat", "Annat"]];
-  var PSTATUS = [["inspiration", "Inspiration"], ["drejat", "Drejat"], ["torkar", "Torkar"], ["beskickat", "Beskickat"], ["skrojbrant", "Skröjbränt"], ["glaserad", "Glaserad"], ["klar", "Klar"]];
+  var PSTATUS = [["inspiration", "Inspiration"], ["torkar", "Torkar"], ["beskickat", "Beskickat"], ["skrojbrant", "Skröjbränt"], ["glaserad", "Glaserad"], ["klar", "Klar"]];
 
   var FAMILY_HEX = { "Blå": "#3c6aa6", "Turkos": "#3fa7a0", "Grön": "#6c9a52", "Gul": "#e0b83a", "Orange": "#e0762a", "Röd": "#bf2f35", "Rosa": "#e58aa8", "Lila": "#8a6fb0", "Brun": "#7a5232", "Beige": "#d3bf98", "Vit": "#f1efe9", "Grå": "#8b8f94", "Svart": "#25252a" };
   function fdot(name) { return FAMILY_HEX[name] ? h("span", { class: "fdot", style: "--c:" + FAMILY_HEX[name] }) : null; }
@@ -1056,14 +1056,14 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
   }
   function histOf(p) {
     var hs = (p.history || []).slice();
-    if (!hs.length && p.createdAt) hs.push({ status: p.status || "drejat", at: p.createdAt });
+    if (!hs.length && p.createdAt) hs.push({ status: p.status || "torkar", at: p.createdAt });
     return hs;
   }
   function histBox(p) {
     var box = h("div", { class: "tl" });
     box.append(h("div", { class: "tl-row" }, h("b", null, "Skapad"), h("span", null, fmtDT(p.createdAt))));
     histOf(p).forEach(function (e) {
-      box.append(h("div", { class: "tl-row" }, h("b", null, labelOf(PSTATUS, e.status)), h("span", null, fmtDT(e.at))));
+      box.append(h("div", { class: "tl-row" }, h("b", null, labelOf(PSTATUS.concat([["drejat", "Drejat"]]), e.status)), h("span", null, fmtDT(e.at))));
     });
     return box;
   }
@@ -1086,11 +1086,11 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
     return out;
   }
   function projectDialog(id) {
-    var p = id ? projects.get(id) : { title: "", technique: "drejat", clay: "", status: "drejat", glazeIds: [], note: "" };
+    var p = id ? projects.get(id) : { title: "", technique: "drejat", clay: "", status: "torkar", glazeIds: [], note: "" };
     var title = h("input", { id: "p-title", type: "text", value: p.title, required: true });
     var tech = techPicker(pTechs(p));
     var clay = h("input", { id: "p-clay", type: "text", value: p.clay || "", placeholder: "Vilken lera?" });
-    var status = singlePicker(PSTATUS, p.status || "drejat");
+    var status = singlePicker(PSTATUS, p.status && p.status !== "drejat" ? p.status : "torkar");
     var sel = new Set(p.glazeIds || []);
     var uses = [], uidn = 0;
     var newUse = function (gid, layer, place, kind) { return { uid: ++uidn, id: gid, layer: layer || "overst", place: place || "hela", kind: kind || "glasyr" }; };
@@ -1972,10 +1972,10 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
       wrap.textContent = "";
       if (!loaded.projects) { wrap.append(h("div", { class: "empty" }, h("b", null, "Hämtar projekt"), "Det tar en liten stund.")); return; }
       var items = byCreated(projects);
-      if (!items.length) { wrap.append(h("div", { class: "empty" }, h("b", null, "Inget här än"), "Lägg till ett projekt och byt status efter hand: drejat, torkar, beskickat, skröjbränt, glaserad och klar.")); return; }
+      if (!items.length) { wrap.append(h("div", { class: "empty" }, h("b", null, "Inget här än"), "Lägg till ett projekt och byt status efter hand: torkar, beskickat, skröjbränt, glaserad och klar.")); return; }
       var known = PSTATUS.map(function (x) { return x[0]; });
       PSTATUS.concat([["", "Utan status"]]).forEach(function (st) {
-        var sub = items.filter(function (p) { return st[0] ? p.status === st[0] : known.indexOf(p.status) < 0; });
+        var sub = items.filter(function (p) { return st[0] ? (p.status === "drejat" ? "torkar" : p.status) === st[0] : known.indexOf(p.status) < 0 && p.status !== "drejat"; });
         if (!sub.length) return;
         var l = h("div", { class: "list plist" });
         sub.forEach(function (p) {
