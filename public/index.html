@@ -616,6 +616,66 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
 .tools-menu .avpick button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 .start-art { width: 88px; height: 88px; border-radius: 0; background: none; box-shadow: none; }
 .start-art img { width: 80px; height: 80px; }
+/* Projekt: statusräknare som filter, rader med provbricka */
+.stats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px -18px 0; padding: 0 18px; }
+.stats::-webkit-scrollbar { display: none; }
+.stat { flex: none; min-width: 84px; text-align: left; border: 0; background: none; cursor: pointer; padding: 4px 16px 8px 0; color: var(--muted); border-bottom: 3px solid transparent; }
+.stat .n { display: block; font-family: var(--font-ink); font-weight: 400; font-size: 46px; line-height: 1; }
+.stat .l { font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+.stat[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.stat[aria-pressed="true"] .n { color: var(--accent-fg); }
+.prows { margin-top: 4px; border-top: 1.5px solid var(--line); }
+.prow { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1.5px solid var(--line); cursor: pointer; }
+.prow:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mini { --cut: 10px; position: relative; width: 60px; aspect-ratio: 1; background: var(--tile); color: var(--tile-ink); display: grid; place-items: center; font: 400 30px/1 var(--font-ink); overflow: hidden;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.mbands { position: absolute; inset: 17%; display: flex; }
+.mbands i { flex: 1; background: var(--c); display: block; }
+.mbands i:first-child { border-radius: 999px 0 0 999px; }
+.mbands i:last-child { border-radius: 0 999px 999px 0; }
+.mbands i:only-child { border-radius: 50%; }
+.pbody { min-width: 0; }
+.pbody h3 { font-size: 18px; line-height: 1.15; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.pbody p { margin: 3px 0 0; color: var(--muted); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.pbody .gl-chips { margin-top: 8px; }
+.pbody .dates { font-size: 13px; margin-top: 6px; }
+.pill.st { align-self: start; margin-top: 2px; }
+.pill.st.ok { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pill.st.dashed { background: transparent; border-style: dashed; }
+/* Glasyrer som luftiga rader */
+.glist { gap: 0; border-top: 1.5px solid var(--line); }
+.grow { background: none; box-shadow: none; border-radius: 0; border: 0; border-bottom: 1.5px solid var(--line); padding: 12px 4px; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
+.grow[data-on="1"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.grow .sw { width: 44px; height: 44px; }
+.grow .gname { font-size: 17px; letter-spacing: -.03em; }
+.grow .btn { background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--accent); }
+.grow .btn.soft { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.grow .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+@media (max-width: 460px) { .grow { grid-template-columns: 44px minmax(0, 1fr) auto; } .grow .acts { grid-column: auto; } .grow .btn { flex: none; min-height: 38px; padding: 6px 14px; } }
+
+/* Lär dig: handskrivna rubriker, platta rader, mörka tips */
+.learn .group { font-family: var(--font-ink); font-weight: 400; font-size: 32px; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 22px 0 0; }
+.learn details { background: none; box-shadow: none; border-radius: 0; border-bottom: 1.5px solid var(--line); padding: 0 2px; }
+.learn summary { font-size: 19px; letter-spacing: -.035em; }
+.learn .jump { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.learn .tip, .calc .tip, .usesum { background: var(--tile); color: var(--tile-ink); border-radius: 0; --cut: 12px;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); padding: 14px 20px; }
+
+/* Kalkylatorn: resultatet i en svart fasad tile */
+.calc .res { background: var(--tile); color: var(--tile-ink); padding: 12px 18px 14px; align-items: flex-start; --cut: 12px;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.calc .res > span, .calc .res small { color: var(--tile-ink); opacity: .75; }
+.calc .res b { color: var(--accent); font-size: 52px; }
+.calc .res.off b { color: var(--tile-ink); opacity: .45; }
+
+/* Fält som pillar med svart ram */
+.fld input[type="text"], .fld input[type="number"], .fld input[type="search"], .fld input[type="email"], .fld input[type="password"], .fld select { background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; padding: 12px 18px; }
+.fld textarea { background: transparent; border: 1.5px solid var(--ink); border-radius: 18px; }
+.fld input[type="text"]:focus-visible, .fld input[type="number"]:focus-visible, .fld input[type="search"]:focus-visible, .fld input[type="email"]:focus-visible, .fld input[type="password"]:focus-visible, .fld select:focus-visible, .fld textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); outline: none; }
+.drop { background: transparent; border-color: var(--ink); color: var(--ink); }
+.drop .plus { color: var(--accent-fg); }
+.drop.over { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 </style>
 
 <div class="wrap">
@@ -2086,9 +2146,7 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
       }, function () { toast("Importen misslyckades."); });
     });
   }
-  var collapsed = new Set();
-  try { collapsed = new Set(JSON.parse(localStorage.getItem("lh-collapsed") || "[]")); } catch (e) {}
-  function saveCollapsed() { try { localStorage.setItem("lh-collapsed", JSON.stringify(Array.from(collapsed))); } catch (e) {} }
+  var pfilter = "alla";
   function mountProjects() {
     var view = $("#view"); view.textContent = "";
     var head = h("div", { class: "section-head" }, h("h2", null, "Projekt"),
@@ -2107,39 +2165,43 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
       var items = byCreated(projects);
       if (!items.length) { wrap.append(h("div", { class: "empty" }, h("b", null, "Inget här än"), "Lägg till ett projekt och byt status efter hand: torkar, beskickat, skröjbränt, glaserad och klar.")); return; }
       var known = PSTATUS.map(function (x) { return x[0]; });
-      PSTATUS.concat([["", "Utan status"]]).forEach(function (st) {
-        var sub = items.filter(function (p) { return st[0] ? (p.status === "drejat" ? "torkar" : p.status) === st[0] : known.indexOf(p.status) < 0 && p.status !== "drejat"; });
-        if (!sub.length) return;
-        var l = h("div", { class: "list plist" });
-        sub.forEach(function (p) {
-          var pimgs = p.images || [];
-          var pc = p.cover && pimgs.indexOf(p.cover) >= 0 ? p.cover : (pimgs.length ? pimgs[pimgs.length - 1] : "");
-          l.append(clickable(h("div", { class: "card" + (pc ? " pcard" : "") },
-            pc ? h("img", { class: "pcover", src: blobUrl(pc), alt: "" }) : null,
-            h("div", { class: "cardbody" },
-              h("h3", null, p.title),
-              h("div", { class: "row" }, h("span", { class: "pill" }, pTechs(p).map(function (k) { return labelOf(TECH, k); }).join(" + ")), p.clay ? h("span", null, p.clay) : null),
-              (p.glazeIds || []).length ? h("div", { class: "gl-chips" }, (p.glazeIds || []).map(glazeChip)) : null,
-              (!(p.glazeIds || []).length && p.glazeText) ? h("p", null, p.glazeText) : null,
-              h("div", { class: "dates" }, "Skapad " + fmtDT(p.createdAt) + (function () {
-                var k = histOf(p).filter(function (e) { return e.status === "klar"; }).pop();
-                return k ? " · Klar " + fmtDT(k.at) : "";
-              })()),
-              p.note ? h("p", null, p.note) : null)), function () { projectDialog(p.id); }));
-        });
-        var key = st[0] || "_none", open = !collapsed.has(key);
-        var hd = h("button", { type: "button", class: "sg-head", "aria-expanded": String(open) },
-          h("span", { class: "sg-title" }, st[1]), h("span", { class: "n" }, sub.length),
-          h("span", { class: "sg-chev", "aria-hidden": "true" }, "▾"));
-        l.hidden = !open;
-        hd.addEventListener("click", function () {
-          var o = hd.getAttribute("aria-expanded") !== "true";
-          hd.setAttribute("aria-expanded", String(o)); l.hidden = !o;
-          if (o) collapsed.delete(key); else collapsed.add(key);
-          saveCollapsed();
-        });
-        wrap.append(h("section", { class: "status-group" }, hd, l));
+      function statusOf(p) { var s = p.status === "drejat" ? "torkar" : p.status; return known.indexOf(s) >= 0 ? s : ""; }
+      var cnt = {}; items.forEach(function (p) { var k = statusOf(p); cnt[k] = (cnt[k] || 0) + 1; });
+      var opts = [["alla", "Alla", items.length]].concat(PSTATUS.map(function (x) { return [x[0], x[1], cnt[x[0]] || 0]; }));
+      if (cnt[""]) opts.push(["_none", "Utan status", cnt[""]]);
+      if (!opts.some(function (o) { return o[0] === pfilter; })) pfilter = "alla";
+      var stats = h("div", { class: "stats", role: "group", "aria-label": "Visa projekt med status" }, opts.map(function (o) {
+        return h("button", { type: "button", class: "stat", "aria-pressed": String(pfilter === o[0]), onclick: function () { pfilter = o[0]; paint(); } },
+          h("span", { class: "n" }, o[2]), h("span", { class: "l" }, o[1]));
+      }));
+      var shown = items.filter(function (p) { return pfilter === "alla" || (pfilter === "_none" ? statusOf(p) === "" : statusOf(p) === pfilter); });
+      var list = h("div", { class: "prows" });
+      if (!shown.length) list.append(h("p", { class: "hint", style: "margin-top:18px" }, "Inga projekt med den statusen än."));
+      shown.forEach(function (p) {
+        var pimgs = p.images || [];
+        var pc = p.cover && pimgs.indexOf(p.cover) >= 0 ? p.cover : (pimgs.length ? pimgs[pimgs.length - 1] : "");
+        var gl = (p.glazeIds || []).map(function (id) { return glazes.get(id); }).filter(Boolean);
+        var tile = h("div", { class: "mini", "aria-hidden": "true" });
+        if (pc) { var im = h("img", { src: blobUrl(pc), alt: "" }); im.addEventListener("error", function () { im.remove(); }); tile.append(im); }
+        else if (gl.length) tile.append(h("div", { class: "mbands" }, gl.map(function (g) { return h("i", { style: "--c:" + (g.hex || "#999") }); })));
+        else tile.append("?");
+        var st = statusOf(p);
+        var meta = [pTechs(p).map(function (k) { return labelOf(TECH, k); }).join(" + "), p.clay].filter(Boolean).join(" · ");
+        list.append(clickable(h("div", { class: "prow" },
+          tile,
+          h("div", { class: "pbody" },
+            h("h3", null, p.title),
+            meta ? h("p", null, meta) : null,
+            (p.glazeIds || []).length ? h("div", { class: "gl-chips" }, (p.glazeIds || []).map(glazeChip)) : null,
+            (!(p.glazeIds || []).length && p.glazeText) ? h("p", null, p.glazeText) : null,
+            h("div", { class: "dates" }, "Skapad " + fmtDT(p.createdAt) + (function () {
+              var k = histOf(p).filter(function (e) { return e.status === "klar"; }).pop();
+              return k ? " · Klar " + fmtDT(k.at) : "";
+            })()),
+            p.note ? h("p", null, p.note) : null),
+          h("span", { class: "pill st" + (st === "klar" ? " ok" : st === "inspiration" ? " dashed" : "") }, st ? labelOf(PSTATUS, st) : "Utan status")), function () { projectDialog(p.id); }));
       });
+      wrap.append(stats, list);
     }
     current = { update: paint }; paint(); renderBar();
   }
