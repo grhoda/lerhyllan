@@ -7,7 +7,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e4e4df" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
-<script>try{if(localStorage.getItem("lh-palette")==="ny")document.documentElement.setAttribute("data-palette","ny")}catch(e){}</script>
 </head><body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,18 +466,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
 .tools-menu .avpick img { width: 44px; height: 44px; margin: -3px; max-width: none; }
 .tools-menu .avpick button { width: 38px; height: 38px; justify-self: center; border-radius: 10px; box-shadow: 0 0 0 2px transparent; border: 0; }
 .tools-menu .avpick button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); background: none; }
-/* Palett "Fuchsia" (data-palette="ny"): Shadow Grey, Dark Teal, Peach Glow, Alabaster Grey, Fuchsia Plum. Väljs i avatarmenyn. */
-:root[data-palette="ny"] { --bg:#e0e1dd;--surface:#f3f3f0;--surface-2:#e9eae6;--ink:#3a2e39;--muted:#5a4e58;--line:#b9bab5;--accent:#1e555c;--accent-ink:#ffffff;--accent-soft:#ffdcc8;--warn:#962062;--seg-bg:#d3d4cf;--m1:rgba(30,85,92,.12);--m2:rgba(255,185,151,.45);--m3:rgba(216,71,151,.12);--m4:rgba(30,85,92,.12);--m5:rgba(58,46,57,.10); }
-@media (prefers-color-scheme: dark) { :root[data-palette="ny"]:not([data-theme="light"]) { --bg:#241c23;--surface:#3a2e39;--surface-2:#463a45;--ink:#e0e1dd;--muted:#c0bbbd;--line:#6a5d69;--accent:#ffb997;--accent-ink:#3a2e39;--accent-soft:#1e555c;--warn:#ff8dc4;--seg-bg:#463a45;--m1:rgba(255,185,151,.12);--m2:rgba(216,71,151,.14);--m3:rgba(30,85,92,.35);--m4:rgba(30,85,92,.25);--m5:rgba(255,185,151,.08); color-scheme: dark; } }
-:root[data-palette="ny"][data-theme="dark"] { --bg:#241c23;--surface:#3a2e39;--surface-2:#463a45;--ink:#e0e1dd;--muted:#c0bbbd;--line:#6a5d69;--accent:#ffb997;--accent-ink:#3a2e39;--accent-soft:#1e555c;--warn:#ff8dc4;--seg-bg:#463a45;--m1:rgba(255,185,151,.12);--m2:rgba(216,71,151,.14);--m3:rgba(30,85,92,.35);--m4:rgba(30,85,92,.25);--m5:rgba(255,185,151,.08); color-scheme: dark; }
-:root[data-palette="ny"] .logo > rect:first-child { fill: var(--accent); }
-:root[data-palette="ny"] .logo [fill="#fff"] { fill: var(--accent-ink); }
-:root[data-palette="ny"] .logo [stroke="#2b4de0"] { stroke: var(--accent); }
-:root[data-palette="ny"] .logo [fill="#dfe4ff"] { fill: var(--accent-soft); }
-:root[data-palette="ny"] .logo [stroke="#93a8ff"] { stroke: #d84797; }
-:root[data-palette="ny"] .avatar svg [fill="#2b4de0"], :root[data-palette="ny"] .start-art svg [fill="#2b4de0"] { fill: var(--accent); }
-:root[data-palette="ny"] .avatar svg [fill="#fff"], :root[data-palette="ny"] .start-art svg [fill="#fff"] { fill: var(--accent-ink); }
-:root[data-palette="ny"] .avatar svg [stroke="#dfe4ff"], :root[data-palette="ny"] .start-art svg [stroke="#dfe4ff"] { stroke: var(--accent-soft); }
 
 /* Flikarna scrollar i sidled istället för att pressas ihop. Den fjärde sticker fram så att man ser att den finns */
 .tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; gap: 0; }
@@ -530,8 +517,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.015em; }
   --dot: #2f2e2b; --tile: #2d2c29; --tile-ink: #f1f0ea; --solid: #f1f0ea; --on-solid: #151514; --seg-bg: #272725;
   --shadow: 0 0 0 1.5px var(--line); color-scheme: dark;
 }
-/* Fuchsia-paletten behåller sina egna färger, texten i accentfärg följer den */
-:root[data-palette="ny"] { --accent-fg: var(--accent); }
 
 body { font-family: var(--font-body); font-size: 16px; }
 body::before { background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.4px); background-size: 26px 26px; }
@@ -622,6 +607,15 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* Kalkylatorn: resultatet som handritade siffror */
 .calc .res b { font-family: var(--font-ink); font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: 0; color: var(--accent-fg); }
+/* Avatarer: fasade tiles som matchar resten */
+.tools-btn.avatar { width: 40px; height: 40px; border-radius: 10px; overflow: visible; }
+.tools-btn.avatar img, .tools-btn.avatar svg { width: 40px; height: 40px; margin: 0; max-width: none; display: block; }
+.tools-btn.avatar:hover, .tools-btn.avatar:focus-visible, .tools-btn.avatar[aria-expanded="true"] { background: transparent; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.tools-menu .avpick button { width: 40px; height: 40px; border-radius: 10px; overflow: visible; }
+.tools-menu .avpick img { width: 40px; height: 40px; margin: 0; max-width: none; }
+.tools-menu .avpick button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.start-art { width: 88px; height: 88px; border-radius: 0; background: none; box-shadow: none; }
+.start-art img { width: 80px; height: 80px; }
 </style>
 
 <div class="wrap">
@@ -2313,8 +2307,7 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
     if (canWrite) menu.append(h("button", { type: "button", role: "menuitem", onclick: function () { close(); fileIn.click(); } }, "Importera från fil"));
     fileIn.addEventListener("change", function () { var f = fileIn.files && fileIn.files[0]; fileIn.value = ""; if (f) importProjects(f); });
   }
-  var AV_IN = '<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2b4de0"/><circle cx="14" cy="16.5" r="2.3" fill="#fff"/><circle cx="26" cy="16.5" r="2.3" fill="#fff"/><path d="M11.5 23c1.6 4.6 5 6.8 8.5 6.8s6.9-2.2 8.5-6.8" fill="none" stroke="#dfe4ff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var AV_OUT = '<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#cfcbd9"/><circle cx="20" cy="16" r="6.5" fill="#fff" opacity=".9"/><path d="M7.5 34c1.6-7 6.6-10 12.5-10s10.9 3 12.5 10a20 20 0 0 1-25 0z" fill="#fff" opacity=".9"/></svg>';
+  var AV_OUT = '<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><polygon points="16,0 48,0 64,16 64,48 48,64 16,64 0,48 0,16" fill="#111110"/><polygon points="16.6,0.75 47.4,0.75 63.25,16.6 63.25,47.4 47.4,63.25 16.6,63.25 0.75,47.4 0.75,16.6" stroke="#f3f2ee" stroke-opacity=".22" stroke-width="1.5"/><circle cx="32" cy="26" r="9" fill="#f3f2ee"/><path d="M14 52c2-10 9-14 18-14s16 4 18 14z" fill="#f3f2ee"/></svg>';
   function isIn() { return !!authUser; }
   var avatar = null;
   function drawAvatar() {
@@ -2326,18 +2319,6 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
     var m = avatar.menu, fileIn = avatar.fileIn; m.textContent = "";
     function close() { m.hidden = true; avatar.btn.setAttribute("aria-expanded", "false"); }
     avatar.close = close;
-    function addPalette() {
-      var cur = document.documentElement.getAttribute("data-palette") === "ny" ? "ny" : "";
-      m.append(h("div", { class: "mhead" }, "Palett"));
-      [["", "Blue moon"], ["ny", "Fuchsia"]].forEach(function (p) {
-        m.append(h("button", { type: "button", role: "menuitemradio", "aria-checked": String(cur === p[0]), onclick: function () {
-          if (p[0]) document.documentElement.setAttribute("data-palette", p[0]); else document.documentElement.removeAttribute("data-palette");
-          try { localStorage.setItem("lh-palette", p[0]); } catch (e) {}
-          var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", p[0] ? "#1e555c" : "#2b4de0");
-          close();
-        } }, (cur === p[0] ? "\u2713 " : "") + p[1]));
-      });
-    }
     if (isIn()) {
       m.append(h("div", { class: "who" }, h("small", null, "Inloggad som"), h("b", null, meEmail || "din hylla")));
       m.append(h("div", { class: "mhead" }, "Välj avatar"));
@@ -2354,16 +2335,12 @@ dialog { border-radius: 16px; box-shadow: 0 0 0 1.5px var(--ink); }
       });
       m.append(grid);
       m.append(h("div", { class: "msep" }));
-      addPalette();
-      m.append(h("div", { class: "msep" }));
       m.append(h("div", { class: "mhead" }, "Verktyg"));
       TOOLS_ITEMS(m, fileIn, close);
       m.append(h("div", { class: "msep" }));
       m.append(h("button", { type: "button", role: "menuitem", onclick: function () { close(); firebase.auth().signOut(); } }, "Logga ut"));
     } else {
       m.append(h("div", { class: "who" }, h("b", null, "Utloggad")));
-      m.append(h("div", { class: "msep" }));
-      addPalette();
     }
   }
   function showTabs(v) { $(".tabs").hidden = !v; $("#seg").hidden = !v || tab !== "glazes"; if (!v) $("#seg2").hidden = true; if (v) drawSeg(); }
